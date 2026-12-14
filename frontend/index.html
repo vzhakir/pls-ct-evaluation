@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PLS-CT Integrated — Personalized Learning System</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+
+  <!-- MathJax config SEBELUM script dimuat -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath:  [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true,
+        processEnvironments: true,
+        packages: {'[+]': ['ams']}
+      },
+      options: {
+        skipHtmlTags: ['script','noscript','style','textarea','pre','code'],
+        processHtmlClass: 'math-render'
+      },
+      startup: {
+        ready() {
+          MathJax.startup.defaultReady();
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" async></script>
+</head>
+<body>
+  <div class="container">
+
+    <h1>Personalized Learning System — CT</h1>
+    <p class="subtitle">Terintegrasi: <b>RAG Kognitif · Prompt Engineering · Reinforcement Learning</b></p>
+
+    <!-- KONFIGURASI SESI & ADAPTASI -->
+    <section class="config-panel">
+      <div class="config-grid">
+        <div class="field-group">
+          <label for="sessionId">ID Sesi Mahasiswa:</label>
+          <input id="sessionId" type="text" value="default" placeholder="misal: mahasiswa-01" />
+        </div>
+        <div class="field-group">
+          <label for="promptStrategy">Strategi Prompt (PE):</label>
+          <select id="promptStrategy">
+            <option value="adaptive" selected>Adaptive Tutor (Profil Kognitif + Follow-up)</option>
+            <option value="zero-shot">Zero-Shot + RAG</option>
+            <option value="few-shot">Few-Shot + RAG</option>
+            <option value="cot">Chain-of-Thought (CoT) + RAG</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="rl-toggle-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="useRlToggle" />
+          <span>Aktifkan Adaptasi <b>Reinforcement Learning</b> (pemilihan tipe kognitif &amp; mastery level otomatis)</span>
+        </label>
+        <button id="refreshRlBtn" type="button" class="btn-secondary" style="display:none;">Lihat Status RL</button>
+      </div>
+
+      <div id="rlStatusBox" class="rl-status-box" style="display:none;"></div>
+    </section>
+
+    <!-- PERTANYAAN -->
+    <section class="question-section">
+      <h3>Pertanyaan / Materi</h3>
+      <textarea
+        id="question"
+        placeholder="Tulis pertanyaan atau topik Computational Thinking yang ingin kamu pelajari..."
+        rows="4"
+      ></textarea>
+
+      <div class="cognitive-wrapper">
+        <div class="cognitive-field">
+          <label for="cognitive">Tipe Kognitif (Awal / Manual):</label>
+          <select id="cognitive">
+            <option value="1PAR" selected>1PAR — Level 1, Praktis, Analitis, Relasional</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="sendBtn" title="Kirim ke tutor">Kirim Pertanyaan</button>
+    </section>
+
+    <!-- PERCAKAPAN -->
+    <section class="chat-section">
+      <h3>Percakapan</h3>
+      <div id="chatBox" aria-live="polite">
+        <p class="placeholder">
+          Belum ada percakapan. Tulis pertanyaan di atas dan klik <b>Kirim Pertanyaan</b>.
+        </p>
+      </div>
+    </section>
+
+    <!-- PERTANYAAN LANJUTAN -->
+    <section class="followup-section" id="followupSection" style="display:none;">
+      <h3>Pertanyaan Lanjutan</h3>
+      <div id="followupContainer"></div>
+    </section>
+
+    <!-- JAWABAN MAHASISWA -->
+    <section class="answer-section" id="answerSection" style="display:none;">
+      <h3>Jawaban Kamu</h3>
+      <p>Setelah membaca penjelasan dari tutor, tulis jawabanmu di bawah untuk dinilai.</p>
+      <textarea id="userAnswer" placeholder="Tulis jawaban kamu di sini..." rows="3"></textarea>
+      <button id="evalBtn" title="Kirim jawaban untuk dinilai">Kirim Jawaban</button>
+      <div id="evalResult" class="eval-result"></div>
+    </section>
+
+    <!-- RIWAYAT -->
+    <section class="history-section" id="historySection" style="display:none;">
+      <h3>Unduh Riwayat Percakapan</h3>
+      <p class="note">Tombol akan muncul setelah jawaban kamu dinilai <b>Benar</b>.</p>
+      <div id="historyButtons" style="display:none;">
+        <button id="downloadTxt" title="Unduh sebagai .txt">Download TXT</button>
+        <button id="downloadJson" title="Unduh sebagai .json">Download JSON</button>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 CSIPBLLM — PLS-CT Integrated (RAG + Prompt Engineering + RL) · <a href="/docs" target="_blank">API Docs</a>
+    </footer>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>

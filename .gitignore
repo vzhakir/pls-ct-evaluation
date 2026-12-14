@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Environment
+.env
+
+# Runtime outputs
+outputs/history_logs/*.json
+outputs/history_logs/*.csv
+outputs/rag_eval/*
+outputs/pe_eval/*
+outputs/rl_eval/*
+!outputs/**/.gitkeep
